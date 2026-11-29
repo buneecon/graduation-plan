@@ -19,14 +19,12 @@
     document.getElementById('next').disabled = n===total;
     document.querySelector('.image-stage').scrollTo(0,0);
     if(kind === 'plan') {
-      const download = document.getElementById('download-plan');
-      download.href = 'assets/site-plans/plan-'+n+'.png'; download.download = '平面图'+n+'.png';
       document.querySelectorAll('[data-plan]').forEach(a => a.setAttribute('aria-current',String(Number(a.dataset.plan)===n)));
     }
     if(changeHash) history.replaceState(null,'','#'+(kind==='thesis'?'page':'plan')+'='+n);
   }
   image.addEventListener('load',()=> {status.textContent = kind==='thesis'?'第'+current+'页，共'+total+'页。':'正在查看平面图'+current+'。';});
-  image.addEventListener('error',()=> {status.textContent = '图片加载失败，请刷新或下载原文件查看。';});
+  image.addEventListener('error',()=> {status.textContent = '图片加载失败，请刷新后重试。';});
   document.getElementById('previous').addEventListener('click',()=>show(current-1));
   document.getElementById('next').addEventListener('click',()=>show(current+1));
   document.getElementById('go').addEventListener('click',()=>show(Number(input.value)));
