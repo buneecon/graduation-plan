@@ -1,0 +1,50 @@
+
+:root { color-scheme: light; --ink:#243d38; --muted-ink:#586b65; --line:#dbe5df; --paper:#f5f7f3; --accent:#286653; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui,"Microsoft YaHei",sans-serif; color:var(--ink); background:var(--paper); line-height:1.7; }
+[hidden] { display:none!important; }
+a { color:var(--accent); text-underline-offset:3px; }
+a,button,input,select { -webkit-tap-highlight-color:transparent; }
+:focus-visible { outline:3px solid #a47d31; outline-offset:4px; }
+.shell { width:min(1160px,100%); padding:30px 26px 60px; margin:auto; }
+.breadcrumb { display:flex; flex-wrap:wrap; gap:18px; margin-bottom:28px; }
+.eyebrow { font-size:13px; color:var(--muted-ink); letter-spacing:.08em; }
+.page-heading { margin-bottom:26px; }
+.page-heading h1 { font-size:clamp(26px,4vw,36px); margin:4px 0 10px; line-height:1.3; }
+.page-heading p { margin:0; color:var(--muted-ink); }
+.resource-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.resource-card { display:flex; flex-direction:column; border:1px solid var(--line); border-radius:18px; padding:24px; background:#fff; gap:14px; }
+.resource-card h2 { margin:0; font-size:22px; }
+.resource-card h2 a { text-decoration:none; }
+.resource-card p { margin:0; color:var(--muted-ink); }
+.resource-card .actions { margin-top:auto; padding-top:12px; }
+.file-type { color:var(--accent); font-size:12px; letter-spacing:.08em; font-weight:700; }
+.actions, .toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.button,button { display:inline-flex; align-items:center; justify-content:center; min-height:42px; border-radius:10px; border:1px solid #c8d9d0; background:white; color:var(--accent); padding:8px 14px; font:inherit; font-size:14px; cursor:pointer; text-decoration:none; }
+.button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+button:disabled { opacity:.4; cursor:default; }
+.toolbar { border:1px solid var(--line); background:#fff; border-radius:14px; padding:14px; margin:18px 0; }
+.toolbar label { display:flex; align-items:center; gap:8px; }
+input,select { font:inherit; border:1px solid #bdcec5; border-radius:7px; background:white; color:var(--ink); padding:6px; }
+input[type=number] { width:76px; }
+.note { font-size:14px; color:var(--muted-ink); margin:14px 0; }
+.image-stage { width:100%; overflow:auto; border:1px solid var(--line); border-radius:14px; background:#e8eeea; max-height:78vh; padding:18px; }
+.image-stage img { display:block; width:100%; max-width:none; height:auto; margin:auto; background:white; box-shadow:0 3px 18px #173a301a; }
+.gallery { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:22px 0; }
+.thumb { display:block; border:1px solid var(--line); border-radius:12px; background:white; padding:10px; text-align:center; text-decoration:none; }
+.thumb img { width:100%; height:115px; object-fit:contain; display:block; }
+.thumb[aria-current=true] { border:2px solid var(--accent); }
+.table-scroll { overflow:auto; max-height:75vh; border:1px solid var(--line); border-radius:14px; background:#fff; }
+table { border-collapse:collapse; min-width:900px; width:100%; font-size:14px; }
+th,td { padding:12px; border:1px solid var(--line); text-align:left; vertical-align:top; min-width:84px; }
+th { background:#e9f0eb; position:sticky; top:0; color:var(--ink); }
+tbody tr:nth-child(even) { background:#f8faf8; }
+.related { margin-top:36px; border-top:1px solid var(--line); padding-top:20px; }
+.related h2 { font-size:20px; }
+.related dt { font-weight:600; }
+.related dd { margin:0 0 12px; color:var(--muted-ink); }
+body:has(#thesis-plan-2027) { padding:24px!important; }
+#thesis-plan-2027 { max-width:1400px; margin:auto; }
+#thesis-plan-2027 .nav { flex-wrap:wrap; }
+#thesis-plan-2027 .title-block { padding-right:0; }
+@media(max-width:760px) { .resource-grid { grid-template-columns:1fr; } .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } .shell { padding:20px 16px 40px; } .image-stage { padding:6px; } body:has(#thesis-plan-2027) { padding:16px!important; } }
